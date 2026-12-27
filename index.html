@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amina's English Lab</title>
+<style>
+:root{--bg:#f2f4ff;--card:#fff;--ink:#1d1b4b;--hi:#4b3fd1;--pop:#ffd23f;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#12112b;--card:#201e45;--ink:#eeedff;--hi:#a9a1ff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 system-ui,sans-serif}
+header,section{max-width:760px;margin:auto;padding:28px 20px}
+h1{font-size:2.4rem;line-height:1.1}
+nav{position:sticky;top:0;background:var(--card);padding:12px;text-align:center}
+nav a{color:var(--hi);margin:0 8px;font-weight:600}
+.box{background:var(--card);border-radius:14px;padding:18px;margin:12px 0}
+button{font:inherit;padding:10px 16px;margin:4px;border:2px solid var(--hi);border-radius:30px;background:none;color:var(--ink);cursor:pointer}
+button:hover{background:var(--pop);color:#1d1b4b}
+.flip{width:100%;min-height:90px;border-radius:14px;background:var(--card)}
+</style></head><body>
+<nav><a href="#grammar">Grammar</a><a href="#words">Vocabulary</a><a href="#quiz">Quiz</a></nav>
+<header><h1>Practise English, one small win at a time</h1><p>Short lessons, flip cards and quizzes for Baccalaureate students.</p></header>
+<section id="grammar"><h2>Grammar</h2>
+<details class="box"><summary>Past perfect</summary><p>Use <b>had + past participle</b> for an action before another past action: <i>The film had started when we arrived.</i></p></details>
+<details class="box"><summary>Linking words</summary><p><b>Although</b> shows contrast, <b>because</b> gives a reason, <b>so</b> shows a result.</p></details>
+<details class="box"><summary>First conditional</summary><p><b>If + present, will + verb</b>: <i>If you practise, you will improve.</i></p></details></section>
+<section id="words"><h2>Vocabulary</h2><p>Tap a card to see the meaning.</p>
+<button class="flip" data-b="able to recover quickly">resilient</button>
+<button class="flip" data-b="to give your time without pay">volunteer</button>
+<button class="flip" data-b="a new idea or method">innovation</button></section>
+<section id="quiz"><h2>Quick quiz</h2><div class="box" id="q" aria-live="polite"></div></section>
+<script>
+document.querySelectorAll('.flip').forEach(c=>{let f=c.textContent;c.onclick=()=>c.textContent=c.textContent===f?c.dataset.b:f});
+const Q=[["She ___ left before I called.",["had","has","was"],0],["___ it was raining, we played.",["Because","Although","So"],1],["If I study, I ___ pass.",["would","will","had"],1]];
+let i=0,s=0;const q=document.getElementById('q');
+function show(msg=''){
+ if(i===Q.length){q.innerHTML=`<p>${msg}</p><p><b>Score: ${s}/${Q.length}</b></p><button id="r">Try again</button>`;document.getElementById('r').onclick=()=>{i=s=0;show()};return}
+ q.innerHTML=`<p>${msg}</p><p>${Q[i][0]}</p>`;
+ Q[i][1].forEach((a,n)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{const ok=n===Q[i][2];if(ok)s++;const m=ok?'Correct!':'The answer was: '+Q[i][1][Q[i][2]];i++;show(m)};q.append(b)})}
+show();
+</script></body></html>
