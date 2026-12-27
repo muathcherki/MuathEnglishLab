@@ -1,0 +1,7 @@
+:root { --bg:#f3f6fa; --text:#17283d; --accent:#1f5f99; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#101a28; --text:#e6edf5; --accent:#8cc4f5; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 760px; padding: 24px; background: var(--bg); color: var(--text); font: 1.05rem/1.6 Georgia, serif; }
+h1 { font-size: 2.2rem; line-height: 1.15; margin-bottom: 8px; }
+a { color: var(--accent); margin-right: 16px; }
+img { display: block; width: 100%; margin: 24px 0; border-radius: 6px; }
