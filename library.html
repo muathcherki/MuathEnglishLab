@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A searchable library of 53 English learning topics: 2nd Bac units, grammar, vocabulary, writing and speaking.">
+  <title>Learn Library | Muath's English Lab</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>try{var t=JSON.parse(localStorage.getItem('mel.state.v1')||'{}').theme;if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">📚</span><span>Muath's English Lab</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Lessons</a>
+      <a href="library.html" class="active" aria-current="page">Library</a>
+      <a href="exams.html">Bac Exams</a>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <section class="hero compact">
+    <div class="hero-content">
+      <span class="eyebrow">🗂️ 53 topics · 5 categories</span>
+      <h1>The Learn Library</h1>
+      <p>Every topic from the Learn collection, organized in one place with quick topic maps and direct links to the full original guides.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="toolbar" aria-label="Library filters">
+      <div class="toolbar-row">
+        <div class="search-box" id="search-box">
+          <input id="search" type="search" placeholder="Search topics, units, grammar points…" aria-label="Search library" autocomplete="off">
+          <kbd>/</kbd>
+          <button type="button" class="clear" id="clear-search" aria-label="Clear search" hidden>✕</button>
+        </div>
+        <span class="toolbar-meta" id="results" aria-live="polite"></span>
+      </div>
+      <div class="toolbar-row" id="cats" role="group" aria-label="Filter by category"></div>
+      <div class="toolbar-row" id="books" role="group" aria-label="Filter by textbook"></div>
+    </section>
+
+    <section class="grid" id="grid" aria-label="Library topics"></section>
+  </main>
+
+  <footer>Topic titles and links credited to <a href="https://myteachernabil.com/" target="_blank" rel="noopener noreferrer">My Teacher Nabil ↗</a> · summaries and quizzes are Muath's English Lab originals.</footer>
+
+  <script src="library-data.js"></script>
+  <script src="common.js"></script>
+  <script src="library.js"></script>
+</body>
+</html>

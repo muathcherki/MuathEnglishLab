@@ -57,6 +57,7 @@ html[data-theme="dark"] [data-cat="Writing"]   { --cat: #ff8aa5; }
 html[data-theme="dark"] [data-cat="Speaking"]  { --cat: #ffc45c; }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html { scroll-behavior: smooth; }
 
@@ -311,6 +312,7 @@ button { cursor: pointer; }
   transition: border-color .2s, box-shadow .2s;
 }
 .search-box input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--cat-soft); }
+.search-box input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .search-box .clear {
   position: absolute;
   right: 8px; top: 50%; transform: translateY(-50%);
@@ -479,6 +481,39 @@ button { cursor: pointer; }
   color: var(--ink-soft);
 }
 .empty .emoji { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+
+/* ---------- Library cards ---------- */
+.lib-card { gap: 2px; }
+.lib-card h2 { font-size: 1.08rem; line-height: 1.35; margin-bottom: 10px; }
+.topic-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.topic-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: .86rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.topic-list li::before {
+  content: "•";
+  position: absolute;
+  left: 4px;
+  color: var(--cat);
+  font-weight: 800;
+}
+.lib-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
 
 /* ---------- Exam page ---------- */
 .exam-shell { max-width: 860px; margin: 0 auto; }

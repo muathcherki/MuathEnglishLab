@@ -5,7 +5,8 @@ An interactive, static English-learning site published with GitHub Pages at
 
 ## Features
 
-- **24 interactive lessons** across Grammar, Vocabulary, Writing and Speaking with instant answer feedback and explanations
+- **44 interactive lessons** across Grammar, Vocabulary, Writing and Speaking with instant answer feedback and explanations
+- **Learn Library** (`library.html`) indexing 53 topics from the Learn section of [My Teacher Nabil](https://myteachernabil.com/), with topic maps, search, category/book filters and links to the original guides
 - **Search & filters** by category, level, unsolved lessons, saved lessons, and lessons to review
 - **Quiz mode** hides the rule and example until you answer, for active recall
 - **Progress tracking** (solved lessons, accuracy, day streak, XP, course progress bar) saved in `localStorage`
@@ -19,11 +20,14 @@ An interactive, static English-learning site published with GitHub Pages at
 | File | Purpose |
 | --- | --- |
 | `index.html` | Lessons page |
+| `library.html` | Learn Library page |
 | `exams.html` | Bac practice exams page |
 | `styles.css` | Shared design system (colors, themes, layout, animations) |
 | `data.js` | All lessons and exams — edit this to add content |
+| `library-data.js` | Learn Library catalog (titles, topic maps, source links) |
 | `common.js` | Storage, theme, toast and confetti helpers |
 | `app.js` | Lessons page behaviour |
+| `library.js` | Learn Library behaviour |
 | `exam.js` | Exams page behaviour |
 | `favicon.svg` | Site icon |
 

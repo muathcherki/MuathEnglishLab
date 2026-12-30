@@ -321,6 +321,13 @@
   });
 
   /* ---------- Init ---------- */
+  const initialQuery = new URLSearchParams(location.search).get('q');
+  if (initialQuery) {
+    $('search').value = initialQuery;
+    query = initialQuery.trim().toLowerCase();
+    $('clear-search').hidden = !initialQuery;
+    $('search-box').classList.toggle('has-value', !!initialQuery);
+  }
   cards.forEach((card, i) => updateCard(card, LESSONS[i]));
   updateStats();
   renderControls();
