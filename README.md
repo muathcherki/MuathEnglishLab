@@ -1,7 +1,7 @@
 # Muath's English Lab 📚
 
 An interactive, static English-learning site published with GitHub Pages at
-[https://muathcherki.github.io/MuathEnglishLab/](https://muathcherki.github.io/MuathEnglishLab/).
+[https://muathcherki.github.io/](https://muathcherki.github.io/).
 
 ## Features
 
