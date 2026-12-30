@@ -1,27 +1,88 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bac practice | Amina's English Lab</title><style>
-:root{--bg:#f3f4ff;--card:#fff;--ink:#1d1b4b;--hi:#4b3fd1;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#11102a;--card:#1f1d44;--ink:#eeedff;--hi:#aca4ff}}
-body{margin:auto;max-width:760px;padding:20px;background:var(--bg);color:var(--ink);font:1.05rem/1.7 system-ui,sans-serif}
-a{color:var(--hi)}section{background:var(--card);border-radius:16px;padding:18px;margin:16px 0}
-select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--hi);border-radius:10px;padding:6px 10px}
-textarea{width:100%;box-sizing:border-box}
-</style></head><body>
-<a href="index.html">Back to lessons</a><h1>Bac practice exam</h1>
-<section><h2>Reading</h2>
-<p>Salma lives in a small village. Last year, she noticed that many women there could not read. With two friends, she started free evening classes in an empty room of the local school. At first, only five women came. Six months later, there were more than thirty. Some of them can now read medicine labels and help their children with homework. Salma says the hardest part was not teaching, but convincing families that it is never too late to learn.</p>
-<p>1. The classes take place in <select data-a="a school"><option></option><option>a library</option><option>a school</option><option>Salma's house</option></select></p>
-<p>2. At first there were <select data-a="five women"><option></option><option>five women</option><option>thirty women</option><option>two women</option></select></p>
-<p>3. The hardest part was <select data-a="persuading families"><option></option><option>teaching</option><option>finding books</option><option>persuading families</option></select></p></section>
-<section><h2>Language</h2>
-<p>4. If more people volunteered, illiteracy <select data-a="would"><option></option><option>will</option><option>would</option><option>did</option></select> decrease.</p>
-<p>5. The classes <select data-a="were started"><option></option><option>were started</option><option>started by</option><option>have starting</option></select> by Salma.</p>
-<p>6. She was tired; <select data-a="however"><option></option><option>because</option><option>however</option><option>so that</option></select>, she continued.</p></section>
-<button id="c">Check my answers</button> <b id="r" aria-live="polite"></b>
-<section><h2>Writing</h2><p>Write about 100 words: how can young people help their community?</p>
-<textarea id="w" rows="8" aria-label="Your answer"></textarea><p id="n">0 words</p></section>
-<script>
-const S=[...document.querySelectorAll('select')];
-c.onclick=()=>{let k=0;S.forEach(s=>{const ok=s.value===s.dataset.a;if(ok)k++;s.style.borderColor=ok?'green':'crimson'});r.textContent=`Score: ${k}/${S.length}`};
-w.oninput=()=>n.textContent=(w.value.trim()?w.value.trim().split(/\s+/).length:0)+' words';
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Timed Bac practice exams with instant feedback, explanations, and a writing task.">
+  <title>Bac practice exams | Muath's English Lab</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>try{var t=JSON.parse(localStorage.getItem('mel.state.v1')||'{}').theme;if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">📚</span><span>Muath's English Lab</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Lessons</a>
+      <a href="exams.html" class="active" aria-current="page">Bac Exams</a>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <section class="hero compact">
+    <div class="hero-content">
+      <span class="eyebrow">📝 Exam practice</span>
+      <h1>Bac practice exams</h1>
+      <p>Read carefully, watch the clock, and check your answers instantly — with explanations for every question.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="exam-shell">
+      <div class="toolbar-row" id="exam-tabs" role="tablist" aria-label="Choose an exam" style="margin-bottom:18px"></div>
+
+      <section class="exam-card" aria-label="Reading and language questions">
+        <div class="exam-head">
+          <div>
+            <span class="badge" id="exam-level">B1</span>
+            <h1 id="exam-title"></h1>
+            <p id="exam-subtitle"></p>
+          </div>
+          <div class="timer" id="timer-box" aria-live="off">
+            <span>⏱</span><span id="timer">20:00</span>
+            <button type="button" class="mini-btn" id="timer-toggle" aria-label="Start or pause timer" title="Start / pause timer">▶</button>
+          </div>
+        </div>
+
+        <div class="passage">
+          <h2 id="passage-title"></h2>
+          <p id="passage-text"></p>
+        </div>
+
+        <div id="questions"></div>
+
+        <div class="result-banner" id="result" hidden>
+          <div class="big" id="result-score"></div>
+          <div class="detail" id="result-detail"></div>
+        </div>
+
+        <div class="toolbar-row">
+          <button type="button" class="btn btn-primary" id="check">✓ Check my answers</button>
+          <button type="button" class="btn btn-outline btn-sm" id="reset-exam">↺ Reset exam</button>
+          <span class="toolbar-meta" id="best-score"></span>
+        </div>
+      </section>
+
+      <section class="exam-card" aria-label="Writing task">
+        <span class="badge" style="--cat:var(--coral);--cat-soft:rgba(238,93,124,.14)">Writing</span>
+        <h2 style="margin:10px 0 6px">Your turn to write</h2>
+        <p id="writing-prompt" style="margin:0 0 10px;font-weight:600"></p>
+        <div class="tips" id="writing-tips"></div>
+        <textarea id="writing" aria-label="Your written answer" placeholder="Write your answer here…"></textarea>
+        <div class="wordbar">
+          <span id="word-count">0 words</span>
+          <div class="progress-track"><div class="progress-fill" id="word-fill"></div></div>
+          <span id="word-goal"></span>
+        </div>
+        <ul class="checklist" id="checklist" aria-label="Writing self-check"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>Back to <a href="index.html">lessons →</a> · Your drafts and best scores are saved in your browser.</footer>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="exam.js"></script>
+</body>
+</html>
